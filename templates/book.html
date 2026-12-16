@@ -1,0 +1,62 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-6">
+        <div class="card shadow border-0 overflow-hidden">
+            <img src="{{ room.image_url or 'https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?auto=format&fit=crop&w=800&q=80' }}"
+                 style="height: 230px; object-fit: cover;"
+                 alt="Room {{ room.room_number }}">
+            <div class="card-body p-4">
+                <h3 class="fw-bold mb-1">Book Room {{ room.room_number }}</h3>
+                <p class="text-primary fw-semibold mb-3">{{ room.room_type }} — ₹<span id="roomRate">{{ room.price }}</span> / night</p>
+
+                <form method="POST">
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label fw-semibold">Check-in Date</label>
+                            <input class="form-control" type="date" id="checkIn" name="check_in" required>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label fw-semibold">Check-out Date</label>
+                            <input class="form-control" type="date" id="checkOut" name="check_out" required>
+                        </div>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label fw-semibold">Special Requests</label>
+                        <input class="form-control" type="text" name="special_requests" placeholder="e.g. Late check-in, extra pillow...">
+                    </div>
+
+                    <div class="alert alert-info py-2 mb-3">
+                        Estimated Total: <strong id="estimatedTotal">Select check-in and check-out dates</strong>
+                    </div>
+
+                    <button class="btn btn-primary w-100 fw-semibold" type="submit">Confirm Booking</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    const rate = parseInt(document.getElementById("roomRate").textContent, 10) || 0;
+    const checkInEl = document.getElementById("checkIn");
+    const checkOutEl = document.getElementById("checkOut");
+    const totalEl = document.getElementById("estimatedTotal");
+
+    function updateTotal() {
+        if (!checkInEl.value || !checkOutEl.value) return;
+        const start = new Date(checkInEl.value);
+        const end = new Date(checkOutEl.value);
+        const nights = Math.round((end - start) / (1000 * 60 * 60 * 24));
+        if (nights > 0) {
+            totalEl.textContent = `₹${nights * rate} (${nights} ${nights === 1 ? "night" : "nights"})`;
+        } else {
+            totalEl.textContent = "Check-out must be after check-in";
+        }
+    }
+
+    checkInEl.addEventListener("change", updateTotal);
+    checkOutEl.addEventListener("change", updateTotal);
+</script>
+{% endblock %}

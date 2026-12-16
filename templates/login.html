@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+{% block title %}Login &mdash; Blissful Abodes{% endblock %}
+
+{% block content %}
+<div class="card" style="max-width: 420px; margin: 2rem auto; padding: 1.75rem;">
+    <div class="page-header" style="margin-bottom: 1rem;">
+        <h1>Welcome Back</h1>
+        <p>Sign in to access Blissful Abodes.</p>
+    </div>
+
+    <form action="{{ url_for('auth.login') }}" method="POST" style="display: grid; gap: 0.9rem;">
+        <div class="form-row">
+            <label for="email">Email Address</label>
+            <input type="email" id="email" name="email" placeholder="you@example.com" required>
+        </div>
+
+        <div class="form-row">
+            <label for="password">Password</label>
+            <input type="password" id="password" name="password" placeholder="Enter password" required>
+        </div>
+
+        <button type="submit" class="btn btn-primary" style="width: 100%; margin-top: 0.25rem;">
+            Sign In
+        </button>
+    </form>
+
+    <div style="margin-top: 1.25rem; font-size: 0.85rem; color: var(--muted); border-top: 1px solid var(--border); padding-top: 0.9rem;">
+        <p><strong>Demo Accounts:</strong></p>
+        <p>Guest: <code>aarav@example.com</code> / <code>guest123</code></p>
+        <p>Staff: <code>priya@example.com</code> / <code>staff123</code></p>
+        <p>Admin: <code>admin@example.com</code> / <code>admin123</code></p>
+    </div>
+</div>
+{% endblock %}

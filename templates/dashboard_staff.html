@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+{% block title %}Staff Board &mdash; Blissful Abodes{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <h1>Staff Availability Board</h1>
+    <p>Update live room status to keep DynamoDB occupancy synchronized.</p>
+</div>
+
+<div class="table-wrap">
+    <table>
+        <thead>
+            <tr>
+                <th>Room #</th>
+                <th>Type</th>
+                <th>Capacity</th>
+                <th>Rate / Night</th>
+                <th>Current Status</th>
+                <th>Update Status</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for room in rooms %}
+                <tr>
+                    <td><strong>{{ room.room_number }}</strong></td>
+                    <td>{{ room.room_type }}</td>
+                    <td>{{ room.capacity }}</td>
+                    <td>₹{{ room.price_per_night }}</td>
+                    <td><span class="status status-{{ room.status }}">{{ room.status }}</span></td>
+                    <td>
+                        <form action="{{ url_for('rooms.update_room_status', room_id=room.room_id) }}" method="POST" class="inline-form">
+                            <select name="status" required>
+                                <option value="AVAILABLE" {% if room.status == 'AVAILABLE' %}selected{% endif %}>Available</option>
+                                <option value="OCCUPIED" {% if room.status == 'OCCUPIED' %}selected{% endif %}>Occupied</option>
+                                <option value="MAINTENANCE" {% if room.status == 'MAINTENANCE' %}selected{% endif %}>Maintenance</option>
+                            </select>
+                            <button type="submit" class="btn btn-primary btn-sm">Save</button>
+                        </form>
+                    </td>
+                </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

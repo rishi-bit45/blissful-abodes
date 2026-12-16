@@ -1,0 +1,58 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="p-4 p-md-5 mb-4 rounded-3 text-white shadow" style="background: linear-gradient(rgba(15, 23, 42, 0.65), rgba(15, 23, 42, 0.78)), url('https://images.unsplash.com/photo-1571896349842-33c89424de2d?auto=format&fit=crop&w=1600&q=80') center/cover;">
+    <h1 class="display-6 fw-bold">Blissful Abodes — Rooms & Suites</h1>
+    <p class="lead mb-3">Browse available rooms and reserve your stay with instant confirmation.</p>
+
+    <form method="GET" action="{{ url_for('index') }}" class="row g-2">
+        <div class="col-md-5">
+            <input type="text" name="type" value="{{ room_filter or '' }}" class="form-control" placeholder="Search room type (e.g. Suite, Villa, Deluxe)...">
+        </div>
+        <div class="col-md-4 d-flex align-items-center bg-white text-dark rounded px-3 py-2">
+            <div class="form-check mb-0">
+                <input class="form-check-input" type="checkbox" name="available" value="1" id="availOnly" {% if only_available == '1' %}checked{% endif %}>
+                <label class="form-check-label" for="availOnly">Show available rooms only</label>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <button type="submit" class="btn btn-warning w-100 fw-semibold">Filter Rooms</button>
+        </div>
+    </form>
+</div>
+
+<div class="row">
+    {% for room in rooms %}
+    <div class="col-md-4 mb-4">
+        <div class="card h-100 shadow-sm border-0">
+            <img src="{{ room.image_url or 'https://images.unsplash.com/photo-1611892440504-42a792e24d32?auto=format&fit=crop&w=800&q=80' }}"
+                 class="card-img-top"
+                 style="height: 210px; object-fit: cover;"
+                 alt="Room {{ room.room_number }}">
+            <div class="card-body d-flex flex-column">
+                <div class="d-flex justify-content-between align-items-center mb-2">
+                    <h5 class="card-title mb-0 fw-bold">Room {{ room.room_number }}</h5>
+                    {% if room.available %}
+                        <span class="badge bg-success">Available</span>
+                    {% else %}
+                        <span class="badge bg-danger">Booked</span>
+                    {% endif %}
+                </div>
+                <h6 class="text-primary">{{ room.room_type }}</h6>
+                <p class="small text-muted mb-3">{{ room.amenities or 'Wi-Fi, Air Conditioning, Room Service' }}</p>
+                <p class="fw-bold fs-5 mt-auto mb-3">₹{{ room.price }} <span class="fs-6 fw-normal text-muted">/ night</span></p>
+
+                {% if room.available %}
+                    <a href="{{ url_for('book_room', room_id=room.room_id) }}" class="btn btn-dark w-100">Book Now</a>
+                {% else %}
+                    <button class="btn btn-secondary w-100" disabled>Currently Occupied</button>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+    {% else %}
+    <div class="col-12 text-center py-5 bg-white rounded shadow-sm">
+        <h5 class="text-muted mb-0">No rooms found matching your criteria.</h5>
+    </div>
+    {% endfor %}
+</div>
+{% endblock %}

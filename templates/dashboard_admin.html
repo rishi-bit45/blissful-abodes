@@ -1,0 +1,61 @@
+{% extends "base.html" %}
+{% block title %}Admin Panel &mdash; Blissful Abodes{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <h1>Administrator Dashboard</h1>
+    <p>Monitor live occupancy metrics and manage user roles centrally.</p>
+</div>
+
+<section class="stats-grid">
+    <div class="card">
+        <span class="stat-label">Total Rooms</span>
+        <span class="stat-value">{{ stats.total_rooms }}</span>
+    </div>
+    <div class="card">
+        <span class="stat-label">Available Now</span>
+        <span class="stat-value">{{ stats.available_rooms }}</span>
+    </div>
+    <div class="card">
+        <span class="stat-label">Active Bookings</span>
+        <span class="stat-value">{{ stats.active_bookings }}</span>
+    </div>
+    <div class="card">
+        <span class="stat-label">Total Revenue</span>
+        <span class="stat-value">₹{{ stats.total_revenue }}</span>
+    </div>
+</section>
+
+<h2 style="margin-bottom:0.75rem;">User Role Management</h2>
+<div class="table-wrap">
+    <table>
+        <thead>
+            <tr>
+                <th>Name</th>
+                <th>Email</th>
+                <th>Current Role</th>
+                <th>Assign Role</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for user in users %}
+                <tr>
+                    <td>{{ user.name }}</td>
+                    <td>{{ user.email }}</td>
+                    <td><span class="role-badge">{{ user.role }}</span></td>
+                    <td>
+                        <form action="{{ url_for('admin.update_user_role', user_id=user.user_id) }}" method="POST" class="inline-form">
+                            <select name="role" required>
+                                <option value="GUEST" {% if user.role == 'GUEST' %}selected{% endif %}>GUEST</option>
+                                <option value="STAFF" {% if user.role == 'STAFF' %}selected{% endif %}>STAFF</option>
+                                <option value="ADMIN" {% if user.role == 'ADMIN' %}selected{% endif %}>ADMIN</option>
+                            </select>
+                            <button type="submit" class="btn btn-primary btn-sm">Update</button>
+                        </form>
+                    </td>
+                </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}
